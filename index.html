@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نور الهداية | موقع إسلامي شامل لعيد الأضحى</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            --text-dark: #1a365d;
+            --primary-color: #2b6cb0;
+            --accent-color: #38b2ac;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #80deea 50%, #b2ebf2 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* الأقسام العامة */
+        section {
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            text-align: center;
+        }
+
+        h2 { color: var(--primary-color); margin-top: 0; }
+
+        /* العداد */
+        .countdown-container {
+            display: flex; justify-content: center; gap: 20px; margin-top: 30px; flex-wrap: wrap;
+        }
+        .time-box {
+            background: rgba(255, 255, 255, 0.5); padding: 20px; border-radius: 15px; min-width: 100px; border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .time-box span { font-size: 32px; font-weight: bold; }
+        .time-box p { margin: 5px 0 0; color: var(--primary-color); font-weight: bold; }
+
+        /* أجواء العيد (الصوتيات) */
+        .audio-controls {
+            display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px;
+        }
+        .audio-btn {
+            padding: 15px 30px; border-radius: 30px; border: none; font-size: 18px; font-weight: bold; font-family: 'Tajawal', sans-serif; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .takbeer-btn { background: var(--primary-color); color: white; }
+        .takbeer-btn:hover { background: #1a365d; }
+        .takbeer-btn.playing { background: #e53e3e; animation: pulse 2s infinite; }
+        .sheep-btn { background: white; color: var(--primary-color); border: 2px solid var(--primary-color); }
+        .sheep-btn:hover { background: #f0f4f8; transform: scale(1.05); }
+
+        /* الميزات الشبكية */
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 40px;
+        }
+        .feature-card { padding: 30px; text-align: center; transition: all 0.4s ease; cursor: pointer; }
+        .feature-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.6); }
+        .feature-icon { font-size: 40px; color: var(--primary-color); margin-bottom: 15px; }
+
+        /* صانع التهنئة */
+        .greeting-generator {
+            display: flex; flex-direction: column; align-items: center; gap: 20px;
+        }
+        .name-input {
+            width: 80%; max-width: 400px; padding: 15px; border-radius: 30px; border: 2px solid var(--glass-border); background: rgba(255,255,255,0.7); font-size: 18px; text-align: center; font-family: 'Tajawal'; outline: none;
+        }
+        .greeting-card-preview {
+            width: 100%; max-width: 500px; padding: 40px 20px; background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,255,255,0.4)); border-radius: 20px; border: 2px dashed var(--primary-color); position: relative; overflow: hidden;
+        }
+        .greeting-card-preview::before {
+            content: '\f66f'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; font-size: 100px; opacity: 0.05; top: 10px; right: 10px;
+        }
+        .greeting-card-preview h3 { font-size: 28px; color: var(--primary-color); margin-bottom: 5px; }
+        .greeting-card-preview h4 { font-size: 32px; color: #d69e2e; margin-top: 15px; font-weight: 900; }
+
+        /* سنن العيد (Checklist) */
+        .sunnah-list { text-align: right; padding: 0 20px; list-style: none; }
+        .sunnah-list li {
+            font-size: 18px; margin-bottom: 15px; padding: 10px; background: rgba(255,255,255,0.5); border-radius: 10px; display: flex; align-items: center; gap: 15px; transition: 0.3s; cursor: pointer;
+        }
+        .sunnah-list li:hover { background: rgba(255,255,255,0.8); transform: translateX(-5px); }
+        .sunnah-list li input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: var(--primary-color); }
+        .sunnah-list li.checked { text-decoration: line-through; opacity: 0.6; }
+
+        /* الكبش التفاعلي العائم */
+        .floating-sheep {
+            position: fixed; bottom: 30px; left: 30px; font-size: 50px; cursor: pointer; z-index: 1000; transition: transform 0.3s; animation: floatUp 3s ease-in-out infinite; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
+        }
+        .floating-sheep:hover { transform: scale(1.2) rotate(-10deg); }
+        .floating-sheep::after {
+            content: "اضغطني!"; position: absolute; top: -30px; left: 50%; transform: translateX(-50%); font-size: 14px; background: white; padding: 5px 10px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); opacity: 0; transition: 0.3s; pointer-events: none; white-space: nowrap; font-family: 'Tajawal';
+        }
+        .floating-sheep:hover::after { opacity: 1; top: -40px; }
+
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        @keyframes floatUp { 0% { transform: translateY(0); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0); } }
+
+        .btn { display: inline-block; padding: 10px 25px; background: var(--primary-color); color: white; border-radius: 25px; font-weight: bold; border: none; cursor: pointer; text-decoration: none; }
+        footer { width: 100%; text-align: center; padding: 20px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(5px); margin-top: auto; }
+    </style>
+</head>
+<body>
+
+    <!-- الكبش التفاعلي العائم -->
+    <div class="floating-sheep" onclick="playSheepSound()">🐑</div>
+
+    <!-- ملفات الصوت المدمجة -->
+    <!-- تكبيرات الحرم -->
+    <audio id="takbeerAudio" loop src="https://archive.org/download/Takbeerat_Al-Eid/Takbeerat_Al-Eid.mp3"></audio>
+    <!-- صوت خروف/كبش -->
+    <audio id="sheepAudio" src="https://assets.mixkit.co/active_storage/sfx/2443/2443-preview.mp3"></audio>
+
+    <div class="container">
+        <!-- الرأس -->
+        <header class="glass">
+            <div class="logo"><i class="fa-solid fa-moon"></i> نور الهداية</div>
+            <div class="date-today" id="hijri-date">جاري الحساب...</div>
+        </header>
+
+        <!-- عداد عيد الأضحى -->
+        <section class="glass">
+            <h1><i class="fa-solid fa-kaaba"></i> العد التنازلي لعيد الأضحى المبارك</h1>
+            <div class="countdown-container" id="countdown">
+                <div class="time-box"><span id="days">00</span><p>يوم</p></div>
+                <div class="time-box"><span id="hours">00</span><p>ساعة</p></div>
+                <div class="time-box"><span id="minutes">00</span><p>دقيقة</p></div>
+                <div class="time-box"><span id="seconds">00</span><p>ثانية</p></div>
+            </div>
+        </section>
+
+        <!-- جديد: أجواء العيد (الصوتيات) -->
+        <section class="glass">
+            <h2><i class="fa-solid fa-music"></i> أجواء العيد</h2>
+            <p>عيش أجواء العيد الحقيقية بتشغيل التكبيرات وسماع صوت الأضحية</p>
+            <div class="audio-controls">
+                <button class="audio-btn takbeer-btn" id="takbeerBtn" onclick="toggleTakbeer()">
+                    <i class="fa-solid fa-play"></i> <span>تشغيل التكبيرات (مستمر)</span>
+                </button>
+                <button class="audio-btn sheep-btn" onclick="playSheepSound()">
+                    <i class="fa-solid fa-volume-high"></i> اسمع صوت الكبش
+                </button>
+            </div>
+        </section>
+
+        <!-- جديد: صانع بطاقات التهنئة -->
+        <section class="glass">
+            <h2><i class="fa-solid fa-image"></i> اصنع بطاقة تهنئة باسمك</h2>
+            <p>اكتب اسمك ليظهر في البطاقة، ثم قم بالتقاط صورة للشاشة لمشاركتها مع أحبابك</p>
+            <div class="greeting-generator">
+                <input type="text" id="userName" class="name-input" placeholder="اكتب اسمك أو اسم عائلتك هنا..." oninput="updateCardName()">
+                
+                <div class="greeting-card-preview" id="cardPreview">
+                    <i class="fa-solid fa-star" style="color: #d69e2e; font-size: 24px; margin-bottom: 10px;"></i>
+                    <h3>عيد أضحى مبارك</h3>
+                    <p>بأرق العبارات وأندى الكلمات، نسأل الله أن يتقبل منا ومنكم صالح الأعمال، وأن يعيد علينا وعليكم الأعياد بالخير واليمن والبركات.</p>
+                    <h4 id="displayName">أدخل اسمك أعلاه</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- جديد: سنن وآداب العيد (تفاعلية) -->
+        <div class="features-grid">
+            <div class="glass feature-card" style="grid-column: 1 / -1; text-align: right;">
+                <h2 style="text-align: center;"><i class="fa-solid fa-list-check"></i> سنن وآداب عيد الأضحى</h2>
+                <p style="text-align: center; margin-bottom: 20px;">علم على السنن التي قمت بها لإحياء سنة النبي ﷺ</p>
+                <ul class="sunnah-list">
+                    <li onclick="toggleSunnah(this)">
+                        <input type="checkbox"> <strong>التكبير:</strong> من فجر يوم عرفة إلى عصر آخر أيام التشريق.
+                    </li>
+                    <li onclick="toggleSunnah(this)">
+                        <input type="checkbox"> <strong>الاغتسال والتطيب:</strong> ولبس أحسن الثياب قبل الخروج للمصلى.
+                    </li>
+                    <li onclick="toggleSunnah(this)">
+                        <input type="checkbox"> <strong>الإمساك عن الطعام:</strong> عدم الأكل قبل الصلاة حتى تأكل من أضحيتك (خاص بعيد الأضحى).
+                    </li>
+                    <li onclick="toggleSunnah(this)">
+                        <input type="checkbox"> <strong>الذهاب للمصلى:</strong> مشياً على الأقدام إن أمكن.
+                    </li>
+                    <li onclick="toggleSunnah(this)">
+                        <input type="checkbox"> <strong>مخالفة الطريق:</strong> الذهاب من طريق والعودة من طريق آخر.
+                    </li>
+                    <li onclick="toggleSunnah(this)">
+                        <input type="checkbox"> <strong>التهنئة:</strong> قول "تقبل الله منا ومنكم".
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- الميزات السابقة (الزكاة والمواقيت) تم ضغطها في أزرار لفتح النوافذ للحفاظ على مساحة التصميم -->
+        <div class="features-grid">
+            <div class="glass feature-card">
+                <i class="fa-solid fa-scale-balanced feature-icon"></i>
+                <h3>دليل الأضحية</h3>
+                <p>تعرف على شروطها وتقسيمها.</p>
+                <button class="btn" onclick="alert('شروط الأضحية:\n1. أن تكون من بهيمة الأنعام.\n2. بلوغ السن المعتبرة شرعاً.\n3. السلامة من العيوب.\n4. الذبح في الوقت المحدد (بعد الصلاة).')">اقرأ الملخص</button>
+            </div>
+            <div class="glass feature-card">
+                <i class="fa-solid fa-calculator feature-icon"></i>
+                <h3>حساب الزكاة</h3>
+                <p>أداة سريعة لحساب النصاب.</p>
+                <button class="btn" onclick="alert('تذكير: نصاب الزكاة يعادل 85 جرام من الذهب عيار 24. نسبة الزكاة هي 2.5% من المال الذي حال عليه الحول.')">معلومات الزكاة</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>تصميم متقدم بخصائص تفاعلية © نور الهداية 2024</p>
+    </footer>
+
+    <script>
+        // 1. التاريخ الهجري الديناميكي
+        const hijriFormatter = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {day: 'numeric', month: 'long', year: 'numeric'});
+        document.getElementById('hijri-date').innerText = hijriFormatter.format(new Date());
+
+        // 2. العداد التنازلي (مثال: عيد الأضحى 2024 / 2025 - يمكن تعديل التاريخ)
+        const eidDate = new Date("June 16, 2024 00:00:00").getTime(); // تم وضع تاريخ افتراضي
+        setInterval(function() {
+            const now = new Date().getTime();
+            let distance = eidDate - now;
+            if(distance < 0) distance = 0; // إذا مر العيد يتوقف عند الصفر
+            
+            document.getElementById("days").innerHTML = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById("hours").innerHTML = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById("minutes").innerHTML = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            document.getElementById("seconds").innerHTML = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+        }, 1000);
+
+        // 3. نظام الصوتيات (التكبيرات والكبش)
+        const takbeerAudio = document.getElementById('takbeerAudio');
+        const sheepAudio = document.getElementById('sheepAudio');
+        const takbeerBtn = document.getElementById('takbeerBtn');
+        let isTakbeerPlaying = false;
+
+        function toggleTakbeer() {
+            if (isTakbeerPlaying) {
+                takbeerAudio.pause();
+                takbeerBtn.classList.remove('playing');
+                takbeerBtn.innerHTML = '<i class="fa-solid fa-play"></i> <span>تشغيل التكبيرات (مستمر)</span>';
+            } else {
+                takbeerAudio.play();
+                takbeerBtn.classList.add('playing');
+                takbeerBtn.innerHTML = '<i class="fa-solid fa-pause"></i> <span>إيقاف التكبيرات</span>';
+            }
+            isTakbeerPlaying = !isTakbeerPlaying;
+        }
+
+        function playSheepSound() {
+            // إعادة تعيين وقت الصوت ليعمل فوراً عند النقر المتكرر
+            sheepAudio.currentTime = 0;
+            sheepAudio.play();
+            
+            // إضافة حركة سريعة للكبش العائم عند النقر عليه
+            const sheepIcon = document.querySelector('.floating-sheep');
+            sheepIcon.style.transform = "scale(1.5) rotate(15deg)";
+            setTimeout(() => {
+                sheepIcon.style.transform = "";
+            }, 300);
+        }
+
+        // 4. صانع بطاقة التهنئة
+        function updateCardName() {
+            const inputVal = document.getElementById('userName').value;
+            const displayObj = document.getElementById('displayName');
+            if(inputVal.trim() === '') {
+                displayObj.innerText = 'أدخل اسمك أعلاه';
+                displayObj.style.color = 'rgba(214, 158, 46, 0.5)';
+            } else {
+                displayObj.innerText = inputVal;
+                displayObj.style.color = '#d69e2e';
+            }
+        }
+
+        // 5. التفاعل مع قائمة السنن (Checklist)
+        function toggleSunnah(liElement) {
+            const checkbox = liElement.querySelector('input[type="checkbox"]');
+            // عكس حالة الـ checkbox
+            checkbox.checked = !checkbox.checked;
+            // إضافة أو إزالة خط الشطب
+            if(checkbox.checked) {
+                liElement.classList.add('checked');
+            } else {
+                liElement.classList.remove('checked');
+            }
+        }
+    </script>
+</body>
+</html>
